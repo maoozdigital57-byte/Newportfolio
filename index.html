@@ -10,6 +10,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 
   <style>
+      body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(
+      var(--angle, 135deg),
+      #0f172a,
+      #3b82f6 var(--pos, 50%),
+      #ec4899
+    );
+  }
     :root {
       --bg: #040705;
       --panel: #0b130e;
@@ -309,6 +319,27 @@
   </main>
 
   <footer>© 2026 Muhammad Maooz</footer>
+  </style>
+</head>
+<body>
+<script>
+  let targetAngle = 135, targetPos = 50;
+  let angle = targetAngle, pos = targetPos;
+
+  document.addEventListener("mousemove", (e) => {
+    targetAngle = (e.clientX / innerWidth) * 360;
+    targetPos = (e.clientY / innerHeight) * 100;
+  });
+
+  function animate() {
+    angle += (targetAngle - angle) * 0.05;
+    pos += (targetPos - pos) * 0.05;
+    document.body.style.setProperty("--angle", angle + "deg");
+    document.body.style.setProperty("--pos", pos + "%");
+    requestAnimationFrame(animate);
+  }
+  animate();
+</script>
 
 </body>
 </html>
